@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap">
+    <title>Monster Energy</title>
+</head>
+<body>
+<!-- header -->
+<header class="site-header">
+    <div class="container-fluid d-flex justify-content-between align-items-center py-3">
+        <div class="branding">
+            <img src="../img/logo.png" alt="Logo Monster Energy" class="logo-img">
+            <h1 class="logo-text">Monster Energy</h1>
+        </div>
+        <nav>
+            <ul class="nav-list d-flex gap-4 m-0">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main class="contacto">
+
+    <section class="contacto-intro">
+        <h1>Contacto</h1>
+        <p>Hola, soy Lucca Vilas. Actualmente me estoy formando como programador y este proyecto forma parte de mi camino en CoderHouse. 
+            Si querés comunicarte conmigo para consultas, colaboración o cualquier comentario, acá tenés tus opciones.</p>
+    </section>
+
+    <section class="contacto-form">
+        <h2>Enviame un mensaje</h2>
+        <form>
+            <div class="field">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+            </div>
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="tucorreo@example.com" required>
+            </div>
+
+            <div class="field">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribime tu mensaje..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar">Enviar</button>
+        </form>
+    </section>
+
+    <section class="contacto-info">
+        <h2>También podés encontrarme en:</h2>
+        <ul class="contacto-links">
+            <li>
+                <a href="https://github.com/LuccaVilas" target="_blank">
+                <img src="../img/github.png" alt="GitHub" class="icono">GitHub
+                </a>
+            </li>
+            <li>
+                <a href="https://www.instagram.com/lucca.vilas" target="_blank">
+                <img src="../img/ig.png" alt="Instagram" class="icono">Instagram
+                </a>
+            </li>
+            <li>
+                <a href="mailto:luccavilas@hotmail.com">
+                <img src="../img/gmail.png" alt="gmail" class="icono">Gmail
+                </a>
+            </li>
+        </ul>
+    </section>
+</main>
+
+
+<!-- footer -->
+<footer class="site-footer">
+        <p>© 2025 Monster Energy — Proyecto CoderHouse</p>
+</footer>
+
+</body>
+</html>
