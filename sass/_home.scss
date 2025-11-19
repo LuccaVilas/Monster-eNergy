@@ -2,7 +2,7 @@
 // INDEX / HOME                               
 
 /* H1 Monster con garras */
-.inicio h1 {
+.inicio .titulo-principal {
     font-weight: 700;
     text-transform: uppercase;
     color: #fff;
@@ -10,14 +10,17 @@
     text-align: center;
     margin-bottom: 1.5rem;
 
+    display: block;
+    width: 100%;
+
     text-shadow:
-    -2px 2px 0 #39ff14,
-    2px -2px 0 #39ff14;
+        -2px 2px 0 #39ff14,
+        2px -2px 0 #39ff14;
 
     animation: monsterClaw 1.1s ease-out forwards;
 }
 
-// Texto descriptivo
+/* Texto descriptivo */
 .inicio .P1 {
     max-width: 800px;
     margin: 0 auto 2rem;

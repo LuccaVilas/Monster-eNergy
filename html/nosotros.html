@@ -1,35 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- BOOTSTRAP -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <!-- CSS PRINCIPAL -->
     <link rel="stylesheet" href="../css/main.css">
+
+    <!-- FUENTE -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap">
-    <title>Monster Energy</title>
+
+    <title>Monster Energy - Nosotros</title>
 </head>
 <body>
-<!-- header -->
+
+<!-- HEADER -->
 <header class="site-header">
     <div class="container-fluid d-flex justify-content-between align-items-center py-3">
         <div class="branding">
             <img src="../img/logo.png" alt="Logo Monster Energy" class="logo-img">
             <h1 class="logo-text">Monster Energy</h1>
         </div>
-        <nav>
+
+        <nav aria-label="Navegación principal">
             <ul class="nav-list d-flex gap-4 m-0">
                 <li><a href="../index.html">Inicio</a></li>
                 <li><a href="productos.html">Productos</a></li>
                 <li><a href="contacto.html">Contacto</a></li>
-                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="nosotros.html" class="active">Nosotros</a></li>
             </ul>
         </nav>
     </div>
 </header>
 
-<!-- footer -->
+<!-- MAIN -->
+<main class="container py-5 text-white">
+
+    <!-- ALERTA BOOTSTRAP -->
+    <div class="alert alert-success text-center mb-4" role="alert">
+        Gracias por visitar esta sección.
+    </div>
+
+    <!-- SOBRE MI -->
+    <div class="card bg-dark border-success shadow-lg mx-auto mb-4 section-card">
+        <div class="card-body">
+            <h2 class="text-center text-success mb-3 titulo-nosotros">Sobre mí</h2>
+            <p class="text-center text-light">
+                Hola, soy Lucca Vilas. Estoy empezando mi camino como programador y este proyecto de Monster Energy 
+                forma parte de mi formación en CoderHouse. Me gusta crear cosas visualmente atractivas, 
+                aprender nuevas tecnologías y mejorar cada día.
+            </p>
+        </div>
+    </div>
+
+    <!-- QUIÉN SOY -->
+    <div class="card bg-dark border-success shadow-lg mx-auto mb-4 section-card">
+        <div class="card-body">
+            <h2 class="text-center text-success mb-3">¿Quién soy?</h2>
+            <p class="text-center text-light">
+                Tengo interés en el diseño, la programación y en desarrollar proyectos que puedan impactar 
+                positivamente en las personas. Este proyecto me ayuda a mejorar mis habilidades en HTML, CSS, 
+                Sass y a entender cómo estructurar una web completa.
+            </p>
+        </div>
+    </div>
+
+    <!-- OBJETIVOS -->
+    <div class="card bg-dark border-success shadow-lg mx-auto mb-4 section-card">
+        <div class="card-body text-center">
+
+            <h2 class="text-success mb-4">Mis objetivos</h2>
+
+            <ul class="list-group list-group-flush objetivos-lista">
+
+                <li class="list-group-item bg-dark text-white border-secondary">
+                    Seguir aprendiendo programación web
+                </li>
+
+                <li class="list-group-item bg-dark text-white border-secondary">
+                    Publicar proyectos en GitHub
+                </li>
+
+                <li class="list-group-item bg-dark text-white border-secondary">
+                    Mejorar mis skills en diseño y animación
+                </li>
+
+                <li class="list-group-item bg-dark text-white border-secondary">
+                    Crear proyectos más grandes en el futuro
+                </li>
+
+                <!-- OBJETIVO ESPECIAL -->
+                <li class="list-group-item bg-dark border-success text-success fw-bold objetivo-especial">
+                    Lograr que Maca y Fede me aprueben este proyecto porque es mi comisión favorita ;)
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+
+</main>
+
+<!-- FOOTER -->
 <footer class="site-footer">
-        <p>© 2025 Monster Energy — Proyecto CoderHouse</p>
+    <p>© 2025 Monster Energy — Proyecto CoderHouse</p>
 </footer>
 
 </body>

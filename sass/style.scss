@@ -1,10 +1,14 @@
 //--------------------------------
 //IMPORTANTE
 
+@import "variables";
+@import "header";
+@import "footer";
+@import "contacto";
+@import "productos";
 @import "latas";
 @import "home";
-@import "contacto";
-
+@import "nosotros";
 
 // ------------------------------------------ 
 // TIPOGRAFÍA GLOBAL                          
@@ -129,7 +133,7 @@ a {
 // INDEX / HOME   
 
 //H1 Monster con garras
-.inicio h1 {
+.inicio .titulo-principal {
     font-size: 3.4rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -155,4 +159,55 @@ a {
     line-height: 1.4;
 
     animation: monsterFadeGlow 0.8s ease-out;
+}
+
+/* ------------------------------------------ */
+/* PARTÍCULAS VERDES MONSTER                  */
+/* ------------------------------------------ */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #39ff14;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #39ff14;
+    opacity: 0;
+    animation: particleFloat linear forwards;
+}
+
+@keyframes particleFloat {
+0% {
+    transform: translateY(40px) scale(0.5);
+    opacity: 0;
+    }
+20% {
+    opacity: 1;
+    }
+100% {
+    transform: translateY(-120px) scale(1.2);
+    opacity: 0;
+    }
+}
+@media (max-width: 768px) {
+    .producto {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .producto-lata {
+        width: 250px;
+    }
+
+    .contacto form {
+        width: 100%;
+    }
 }

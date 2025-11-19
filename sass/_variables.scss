@@ -1,0 +1,28 @@
+/* ========================================== */
+/* VARIABLES GLOBAL MONSTER ENERGY            */
+/* ========================================== */
+
+$color-monster: #39ff14;
+$color-negro: #000;
+$color-gris: #0b0b0b;
+
+/* RADIUS GENERAL */
+$radius: 20px;
+
+/* SOMBRAS */
+$shadow-glow: 0 0 25px $color-monster;
+$shadow-soft: 0 0 12px $color-monster;
+
+/* ========================================== */
+/* MIXINS                                     */
+/* ========================================== */
+
+@mixin glow($size: 20px) {
+    box-shadow: 0 0 $size $color-monster;
+}
+
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

@@ -1,43 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- BOOSTRAP -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <!-- CSS -->
     <link rel="stylesheet" href="./css/main.css">
+    <!-- FUENTE -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap">
     <title>Monster Energy</title>
 </head>
 <body>
 
-<!-- header -->
+<!-- HEADER -->
 <header class="site-header">
     <div class="container-fluid d-flex justify-content-between align-items-center py-3">
         <div class="branding">
             <img src="./img/logo.png" alt="Logo Monster Energy" class="logo-img">
             <h1 class="logo-text">Monster Energy</h1>
         </div>
-        <nav>
+        <nav aria-label="Navegación principal">
             <ul class="nav-list d-flex gap-4 m-0">
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="html/productos.html">Productos</a></li>
                 <li><a href="html/contacto.html">Contacto</a></li>
                 <li><a href="html/nosotros.html">Nosotros</a></li>
             </ul>
-        </nav>
+        </aria-label=>
     </div>
 </header>
 
-    <!-- main -->
+    <!-- MAIN -->
     <main class="inicio">
-    <h1>Bienvenidos a Monster Energy</h1>
+    <h2 class="titulo-principal">Bienvenidos a Monster Energy</h2>
     <p class="P1">
         Descubre nuestra gama de bebidas energéticas diseñadas para darte el impulso que necesitas para cada clase de CoderHouse
     </p>
 
-    <!-- ACA AÑADIMOS LAS 3 LATAS -->
+    <!-- LAS 3 LATAS -->
     <section class="latas-grid">
-
         <article class="lata-card">
             <a href="html/productos.html#original">
                 <img src="img/lata1.png" alt="Monster Original" class="lata-img">
@@ -54,7 +56,7 @@
 
         <article class="lata-card">
             <a href="html/productos.html#mango">
-                <img src="img/lata3.png" alt="Monster Mango Loco" class="lata-img">
+                <img src="img/lata3.png" alt="Monster Watermelon" class="lata-img">
                 <h2 class="lata-nombre">Watermelon</h2>
             </a>
         </article>
@@ -62,7 +64,7 @@
     </section>
 </main>
 
-    <!-- footer -->
+    <!-- FOOTER -->
     <footer class="site-footer">
         <p>© 2025 Monster Energy — Proyecto CoderHouse</p>
 </footer>

@@ -1,0 +1,149 @@
+/* ------------------------------------------ */
+/* PRODUCTOS — VERSIÓN FULL ELECTRIC 3D       */
+/* ------------------------------------------ */
+
+.productos {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+
+    .titulo-productos {
+        text-align: center;
+        color: #39ff14;
+        font-size: 3rem;
+        margin-bottom: 3rem;
+        animation: monsterFadeGlow 1s ease-out;
+    }
+}
+
+.producto {
+    background: linear-gradient(#0b0b0b, #000);
+    border: 2px solid #111;
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+
+    box-shadow: 0 0 20px #0f2f0f;
+    transform-style: preserve-3d;
+
+    transition: 0.4s ease;
+    animation: productoEntry 1s ease both;
+
+    &:hover {
+        box-shadow: 0 0 40px #39ff14;
+        transform: scale(1.03);
+    }
+}
+
+/* ENTRADA CINEMÁTICA */
+@keyframes productoEntry {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.92);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ------------------------------------------ */
+/* LATA 3D + EFECTO ELÉCTRICO + RAYOS         */
+/* ------------------------------------------ */
+
+.producto-lata {
+    width: 300px;
+    position: relative;
+    perspective: 1200px;
+
+    /* RAYO DETRÁS */
+    &::before {
+        content: "";
+        position: absolute;
+        inset: -40px;
+        background: url('../img/rayo.png') center/contain no-repeat;
+        opacity: 0;
+        transition: 0.4s ease;
+        filter: drop-shadow(0 0 20px #39ff14);
+        transform: rotate(-5deg) scale(1.2);
+    }
+
+    /* LUZ VERDE DETRÁS */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: -20px;
+        background: radial-gradient(#39ff1435, transparent 70%);
+        filter: blur(25px);
+        z-index: -1;
+    }
+
+    /* Rayos al hover */
+    &:hover::before {
+        opacity: 1;
+        transform: rotate(-5deg) scale(1.4);
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        transition: 0.35s cubic-bezier(.215, .61, .355, 1), filter 0.3s ease;
+
+        /* ROTACIÓN + VIBRACIÓN MONSTER */
+        &:hover {
+            transform: rotateZ(1deg) scale(1.12);
+            animation: vibrar 0.08s infinite alternate;
+            filter: drop-shadow(0 0 25px #39ff14);
+        }
+    }
+}
+
+/* VIBRACIÓN ELÉCTRICA */
+@keyframes vibrar {
+    from { transform: translateX(-1px); }
+    to   { transform: translateX(1px); }
+}
+
+/* ------------------------------------------ */
+/* INFORMACIÓN                                */
+/* ------------------------------------------ */
+
+.producto-info {
+    max-width: 500px;
+
+    h2 {
+        color: #39ff14;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        animation: monsterFadeGlow 0.8s ease-out;
+    }
+
+    p {
+        color: #ccc;
+        font-size: 1.15rem;
+        line-height: 1.5;
+    }
+}
+
+/* ------------------------------------------ */
+/* RESPONSIVE                                 */
+/* ------------------------------------------ */
+
+@media (max-width: 768px) {
+    .producto {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .producto-lata {
+        width: 250px;
+    }
+
+    .producto-info p {
+        text-align: center;
+    }
+}

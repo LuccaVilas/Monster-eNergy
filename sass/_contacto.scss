@@ -1,12 +1,12 @@
 // CONTACTO
-
 .contacto {
     max-width: 900px;
     margin: 0 auto;
     padding: 2rem 1.5rem;
     color: #fff;
 
-h1 {
+// TÍTULO PRINCIPAL
+.titulo-contacto {
     text-align: center;
     font-size: 2.4rem;
     margin-bottom: 1rem;
@@ -86,7 +86,7 @@ p {
     }
 }
 
-// lINK EXTERNOS
+// LINKS EXTERNOS
 .contacto-info {
     h2 {
         text-align: center;
@@ -94,29 +94,6 @@ p {
         margin-bottom: 1.2rem;
     }
 
-    .contacto-links {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.8rem;
-        align-items: center;
-        padding: 0;
-
-    a {
-        color: #fff;
-        text-decoration: none;
-        font-weight: 500;
-        transition: 0.3s ease;
-
-        &:hover {
-            color: #39ff14;
-            text-shadow: 0 0 10px #39ff14;
-        }
-    }
-    }
-}
-}
-// CONTACTO DE LINKS
 .contacto-links {
     list-style: none;
     display: flex;
@@ -129,27 +106,32 @@ p {
     li {
         display: flex;
     }
+
     a {
         display: flex;
         align-items: center;
         gap: 8px;
         color: #fff;
         text-decoration: none;
-        font-size: 1,1rem;
+        font-size: 1.1rem;
         font-weight: 500;
         transition: 0.3s ease;
-    }
+
     &:hover {
         color: #39ff14;
-        text-shadow: 0 0 6px #39ff14;
+        text-shadow: 0 0 10px #39ff14;
     }
+
     .icono {
         width: 22px;
         height: 22px;
-        margin-right: 8px;
         transition: 0.3s ease;
-    }
-    a:hover .icono {
-        filter: drop-shadow(0 0 6px #39ff14);
+        }
+
+                &:hover .icono {
+                    filter: drop-shadow(0 0 6px #39ff14);
+                }
+            }
         }
     }
+}

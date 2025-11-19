@@ -16,28 +16,27 @@
     text-align: center;
     cursor: pointer;
 
-/* ANIMACIÓN DE APARICIÓN */
+    /* ANIMACIÓN DE APARICIÓN */
     opacity: 0;
     animation: monsterFadeGlow 0.9s ease-out forwards;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, ;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 
-&:hover {
-    box-shadow: 0 0 25px #39ff14;
-    transform: translateY(-6px);
-}
+    &:hover {
+        box-shadow: 0 0 25px #39ff14;
+        transform: translateY(-6px);
+    }
 
+    .lata-img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
 
-.lata-img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.lata-nombre {
-    margin-top: 1rem;
-    color: #39ff14;
-    font-size: 1.2rem;
-}
+    .lata-nombre {
+        margin-top: 1rem;
+        color: #39ff14;
+        font-size: 1.2rem;
+    }
 }
 
 /* DELAYS ESCALONADOS */
@@ -52,4 +51,3 @@
 .lata-card:nth-child(3) {
     animation-delay: 0.4s;
 }
-
