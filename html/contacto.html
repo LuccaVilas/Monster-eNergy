@@ -3,25 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <meta name="description" content="Contacto oficial del proyecto Monster Energy. Enviá un mensaje, consultá o conectá conmigo en redes. Proyecto Final CoderHouse.">
+    <meta name="keywords" content="Monster Energy, contacto, formulario, programador, CoderHouse">
+    <meta name="author" content="Lucca Vilas">
+
+    <!-- BOOTSTRAP -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="../css/main.css">
+
+    <!-- FUENTE -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap">
-    <title>Monster Energy - Contacto</title>
+
+    <title>Monster Energy — Contacto</title>
+
+    <!-- ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal"></script>
 </head>
 <body>
-<!-- header -->
+
+<!-- HEADER -->
 <header class="site-header">
     <div class="container-fluid d-flex justify-content-between align-items-center py-3">
         <div class="branding">
             <img src="../img/logo.png" alt="Logo Monster Energy" class="logo-img">
             <h1 class="logo-text">Monster Energy</h1>
         </div>
-        <nav>
+
+        <nav aria-label="Navegación principal">
             <ul class="nav-list d-flex gap-4 m-0">
                 <li><a href="../index.html">Inicio</a></li>
                 <li><a href="productos.html">Productos</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
                 <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="blog.html">Blog</a></li>
             </ul>
         </nav>
     </div>
@@ -30,61 +48,98 @@
 <!-- MAIN -->
 <main class="contacto">
 
-    <section class="contacto-intro">
+    <section class="contacto-intro reveal">
         <h2 class="titulo-contacto">Contacto</h2>
-        <p>Hola, soy Lucca Vilas. Actualmente me estoy formando como programador y este proyecto forma parte de mi camino en CoderHouse. 
-            Si querés comunicarte conmigo para consultas, colaboración o cualquier comentario, acá tenés tus opciones.</p>
+        <p>
+            Hola, soy Lucca Vilas. Actualmente me estoy formando como programador y este proyecto forma parte de mi camino en CoderHouse. 
+            Si querés comunicarte conmigo para consultas, colaboración o cualquier comentario, acá tenés tus opciones.
+        </p>
     </section>
 
-<!-- Formulario de contacto -->
-    <section class="contacto-form">
+    <!-- FORMULARIO -->
+    <section class="contacto-form reveal">
         <h2>Enviame un mensaje</h2>
-        <form>
+
+        <form action="#" method="post">
+
             <div class="field">
                 <label for="nombre">Nombre</label>
-                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                <input 
+                    type="text" 
+                    id="nombre" 
+                    name="nombre" 
+                    placeholder="Tu nombre" 
+                    required 
+                    aria-required="true">
             </div>
 
             <div class="field">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="tucorreo@example.com" required>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    placeholder="tucorreo@example.com" 
+                    required 
+                    aria-required="true">
             </div>
 
             <div class="field">
                 <label for="mensaje">Mensaje</label>
-                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribime tu mensaje..." required></textarea>
+                <textarea 
+                    id="mensaje" 
+                    name="mensaje" 
+                    rows="5" 
+                    placeholder="Escribime tu mensaje..." 
+                    required 
+                    aria-required="true"></textarea>
             </div>
 
             <button type="submit" class="btn-enviar">Enviar</button>
         </form>
     </section>
 
-    <section class="contacto-info">
+    <!-- REDES -->
+    <section class="contacto-info reveal">
         <h2>También podés encontrarme en:</h2>
+
         <ul class="contacto-links">
             <li>
                 <a href="https://github.com/LuccaVilas" target="_blank" rel="noopener">
-                <img src="../img/github.png" alt="GitHub" class="icono">GitHub
+                    <img src="../img/github.png" alt="Icono GitHub" class="icono">GitHub
                 </a>
             </li>
+
             <li>
                 <a href="https://www.instagram.com/lucca.vilas" target="_blank" rel="noopener">
-                <img src="../img/ig.png" alt="Instagram" class="icono">Instagram
+                    <img src="../img/ig.png" alt="Icono Instagram" class="icono">Instagram
                 </a>
             </li>
+
             <li>
                 <a href="mailto:luccavilas@hotmail.com">
-                <img src="../img/gmail.png" alt="gmail" class="icono">Gmail
+                    <img src="../img/gmail.png" alt="Icono Gmail" class="icono">Gmail
                 </a>
             </li>
         </ul>
     </section>
+
 </main>
 
+<!-- ScrollReveal Animación -->
+<script>
+    ScrollReveal().reveal('.reveal', {
+        distance: '50px',
+        duration: 900,
+        easing: 'ease-out',
+        origin: 'bottom',
+        interval: 200
+    });
+</script>
 
-<!-- footer -->
+<!-- FOOTER -->
 <footer class="site-footer">
-        <p>© 2025 Monster Energy — Proyecto CoderHouse</p>
+    <p>© 2025 Monster Energy — Proyecto CoderHouse</p>
 </footer>
 
 </body>

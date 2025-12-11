@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <meta name="description" content="Blog de Monster Energy — Novedades, tips de estudio y energía para tu día a día. Proyecto final CoderHouse.">
+    <meta name="keywords" content="Monster Energy, blog, estudio, energía, coderhouse, programación">
+    <meta name="author" content="Lucca Vilas">
+
+    <!-- BOOTSTRAP -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <!-- CSS PRINCIPAL -->
+    <link rel="stylesheet" href="../css/main.css">
+
+    <!-- FUENTE -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap">
+
+    <!-- ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <title>Monster Energy — Blog</title>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container-fluid d-flex justify-content-between align-items-center py-3">
+        <div class="branding">
+            <img src="../img/logo.png" alt="Logo Monster Energy" class="logo-img">
+            <h1 class="logo-text">Monster Energy</h1>
+        </div>
+
+        <nav aria-label="Navegación principal">
+            <ul class="nav-list d-flex gap-4 m-0">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main class="blog container py-5 text-white">
+
+    <!-- INTRO -->
+    <section class="blog-intro mb-5 reveal">
+        <h2 class="text-success mb-3">Blog Monster Energy</h2>
+        <p>
+            Acá vas a encontrar notas pensadas para acompañar tu día a día: estudio, código, proyectos
+            y alguna que otra lata de más. Todo dentro del universo de este proyecto final de CoderHouse.
+        </p>
+    </section>
+
+    <!-- POSTS -->
+    <section class="row g-4 blog-list">
+
+        <!-- POST 1 -->
+        <article class="col-12 col-md-6 col-lg-4 reveal">
+            <div class="card bg-dark border-success h-100 shadow-lg">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title text-success">Cómo sobrevivir a una noche de entrega</h3>
+                    <p class="card-text text-light mt-2">
+                        Tips rápidos para llegar vivo a la entrega del proyecto sin perder el foco
+                        (ni el hígado).
+                    </p>
+                    <p class="text-muted small mt-auto">Categoría: Estudio y energía</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- POST 2 -->
+        <article class="col-12 col-md-6 col-lg-4 reveal">
+            <div class="card bg-dark border-success h-100 shadow-lg">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title text-success">Monster + Código: combo explosivo</h3>
+                    <p class="card-text text-light mt-2">
+                        Buenas prácticas para programar con la cabeza lúcida y no romper el proyecto
+                        a las 3 de la mañana.
+                    </p>
+                    <p class="text-muted small mt-auto">Categoría: Programación</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- POST 3 -->
+        <article class="col-12 col-md-6 col-lg-4 reveal">
+            <div class="card bg-dark border-success h-100 shadow-lg">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title text-success">Diseño con actitud</h3>
+                    <p class="card-text text-light mt-2">
+                        Colores, contraste y estética Monster: cómo hacer que tu web no parezca
+                        un trabajo práctico más.
+                    </p>
+                    <p class="text-muted small mt-auto">Categoría: Diseño y UX</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- POST 4 -->
+        <article class="col-12 col-md-6 col-lg-4 reveal">
+            <div class="card bg-dark border-success h-100 shadow-lg">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title text-success">Organizar el caos</h3>
+                    <p class="card-text text-light mt-2">
+                        Un poco de planificación, un poco de cafeína y cómo no explotar en el intento.
+                    </p>
+                    <p class="text-muted small mt-auto">Categoría: Hábitos y organización</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- POST 5 -->
+        <article class="col-12 col-md-6 col-lg-4 reveal">
+            <div class="card bg-dark border-success h-100 shadow-lg">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title text-success">De proyecto a portfolio</h3>
+                    <p class="card-text text-light mt-2">
+                        Cómo usar este sitio de Monster Energy como parte de tu portfolio
+                        para conseguir tu primer trabajo IT.
+                    </p>
+                    <p class="text-muted small mt-auto">Categoría: Carrera y futuro</p>
+                </div>
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+<!-- ScrollReveal -->
+<script>
+    ScrollReveal().reveal('.reveal', {
+        distance: '50px',
+        duration: 900,
+        easing: 'ease-out',
+        origin: 'bottom',
+        interval: 200
+    });
+</script>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <p>© 2025 Monster Energy — Proyecto CoderHouse</p>
+</footer>
+
+</body>
+</html>
