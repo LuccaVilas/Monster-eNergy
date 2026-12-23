@@ -1,84 +1,185 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es-AR">
+  <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- SEO -->
-    <meta name="description" content="Monster Energy — Bebidas energéticas, sabores y productos. Proyecto final CoderHouse.">
-    <meta name="keywords" content="Monster, Monster Energy, bebidas energéticas, sabores, productos">
-    <meta name="author" content="Tu Nombre">
-
-    <!-- BOOSTRAP -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
-
-    <!-- CSS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monster Energy, diez sabores | Lucca Vilas</title>
+    <meta name="description" content="Diez latas de Monster Energy para girar con el mouse o el dedo. Un proyecto web de Lucca Vilas.">
+    <meta name="author" content="Lucca Vilas">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Monster Energy, diez sabores | Lucca Vilas">
+    <meta property="og:description" content="Diez latas de Monster Energy para girar con el mouse o el dedo. Un proyecto web de Lucca Vilas.">
+    <meta property="og:image" content="https://luccavilas.github.io/Monster-energy/img/portada.jpg">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="img/latas/original.webp" as="image">
     <link rel="stylesheet" href="css/main.css">
+    <script type="module" src="js/paginas/inicio.js"></script>
+  </head>
+  <body data-sabor="original">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <a class="marca" href="index.html">Monster Energy</a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="html/productos.html">Productos</a></li>
+          <li><a href="html/nosotros.html">Sobre mí</a></li>
+          <li><a href="html/blog.html">Notas</a></li>
+          <li><a href="html/contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    <!-- FUENTE -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap">
+    <main id="contenido">
+      <section class="portada escena" data-escena data-sabor="original" aria-labelledby="titulo">
+        <canvas class="telon" data-telon aria-hidden="true"></canvas>
 
-    <title>Monster Energy | Inicio</title>
-</head>
-<body>
-
-<!-- HEADER -->
-<header class="site-header">
-    <div class="container-fluid d-flex justify-content-between align-items-center py-3">
-        <div class="branding">
-            <img src="img/logo.png" alt="Logo Monster Energy" class="logo-img">
-            <h1 class="logo-text">Monster Energy</h1>
+        <div class="portada__lata">
+          <img src="img/latas/original.webp" alt="" width="480" height="1000" data-foto>
+          <canvas class="lata" data-lata aria-hidden="true"></canvas>
         </div>
 
-        <nav aria-label="Navegación principal">
-            <ul class="nav-list d-flex gap-4 m-0">
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="html/productos.html">Productos</a></li>
-                <li><a href="html/contacto.html">Contacto</a></li>
-                <li><a href="html/nosotros.html">Nosotros</a></li>
-                <li><a href="html/blog.html">Blog</a></li>
-            </ul>
-        </nav>
+        <div class="portada__texto">
+          <h1 class="portada__titulo" id="titulo">Diez sabores de Monster Energy</h1>
+          <div aria-live="polite">
+            <p class="portada__nombre" data-nombre-sabor>Original</p>
+            <p class="portada__nota" data-nota-sabor>La clásica. Energía pura para seguir despierto cuando el resto ya se rindió.</p>
+          </div>
+          <a class="accion" href="html/productos.html#original" data-enlace-sabor>Ver este sabor</a>
+        </div>
 
-    </div>
-</header>
+        <form class="selector" data-selector>
+          <fieldset>
+            <legend class="solo-lectores">Elegí un sabor</legend>
+            <div class="selector__opciones">
+            <label>
+              <input type="radio" name="sabor" value="original" data-nombre="Original" data-nota="La clásica. Energía pura para seguir despierto cuando el resto ya se rindió." checked>
+              <img src="img/miniaturas/original.webp" alt="Original" width="96" height="200">
+            </label>
+            <label>
+              <input type="radio" name="sabor" value="zero-sugar" data-nombre="Zero Sugar" data-nota="La misma lata negra y la misma garra verde, sin nada de azúcar.">
+              <img src="img/miniaturas/zero-sugar.webp" alt="Zero Sugar" width="96" height="200">
+            </label>
+            <label>
+              <input type="radio" name="sabor" value="zero-ultra" data-nombre="Zero Ultra" data-nota="Fresca, suave y cero azúcar. Minimalista en color, máxima en energía.">
+              <img src="img/miniaturas/zero-ultra.webp" alt="Zero Ultra" width="96" height="200">
+            </label>
+            <label>
+              <input type="radio" name="sabor" value="ultra-watermelon" data-nombre="Ultra Watermelon" data-nota="Sandía helada. Ideal para días de calor y poco sueño.">
+              <img src="img/miniaturas/ultra-watermelon.webp" alt="Ultra Watermelon" width="96" height="200">
+            </label>
+            <label>
+              <input type="radio" name="sabor" value="the-doctor" data-nombre="The Doctor" data-nota="La de Valentino Rossi. Cítrica y amarilla de punta a punta.">
+              <img src="img/miniaturas/the-doctor.webp" alt="The Doctor" width="96" height="200">
+            </label>
+            <label>
+              <input type="radio" name="sabor" value="white-pineapple" data-nombre="White Pineapple" data-nota="Ananá blanca con la firma del Doctor. Dulce al principio, seria al final.">
+              <img src="img/miniaturas/white-pineapple.webp" alt="White Pineapple" width="96" height="200">
+            </label>
+            <label>
+              <input type="radio" name="sabor" value="mango-loco" data-nombre="Mango Loco" data-nota="Tropical, dulce y peligrosa si te confiás. Gusto a verano en una lata.">
+              <img src="img/miniaturas/mango-loco.webp" alt="Mango Loco" width="96" height="200">
+            </label>
+            <label>
+              <input type="radio" name="sabor" value="green" data-nombre="Green" data-nota="Verde intensa, actitud agresiva. No es para tímidos.">
+              <img src="img/miniaturas/green.webp" alt="Green" width="96" height="200">
+            </label>
+            <label>
+              <input type="radio" name="sabor" value="ultra-sunrise" data-nombre="Ultra Sunrise" data-nota="Naranja y cero azúcar. Para los que arrancan antes que el sol.">
+              <img src="img/miniaturas/ultra-sunrise.webp" alt="Ultra Sunrise" width="96" height="200">
+            </label>
+            <label>
+              <input type="radio" name="sabor" value="pipeline-punch" data-nombre="Pipeline Punch" data-nota="Maracuyá, naranja y guayaba. Una ola hawaiana en lata rosa.">
+              <img src="img/miniaturas/pipeline-punch.webp" alt="Pipeline Punch" width="96" height="200">
+            </label>
+            </div>
+          </fieldset>
+        </form>
+      </section>
 
-<!-- MAIN -->
-<main class="inicio">
-    <h2 class="titulo-principal">Bienvenidos a Monster Energy</h2>
-    <p class="P1">
-        Descubre nuestra gama de bebidas energéticas diseñadas para darte el impulso que necesitas para cada clase de CoderHouse.
-    </p>
-
-    <!-- LAS 3 LATAS -->
-    <section class="latas-grid">
-        <article class="lata-card">
-            <a href="html/productos.html#original">
-                <img src="img/lata1.png" alt="Monster Original" class="lata-img">
-                <h2 class="lata-nombre">Monster Original</h2>
+      <section aria-labelledby="todas">
+        <h2 class="solo-lectores" id="todas">Todas las latas</h2>
+        <ul class="franjas">
+          <li>
+            <a class="franja" href="html/productos.html#original" data-sabor="original">
+              <img src="img/latas/original.webp" alt="" width="480" height="1000" loading="lazy">
+              <span>Original</span>
             </a>
-        </article>
-
-        <article class="lata-card">
-            <a href="html/productos.html#ultra">
-                <img src="img/lata2.png" alt="Monster Ultra" class="lata-img">
-                <h2 class="lata-nombre">Monster Ultra</h2>
+          </li>
+          <li>
+            <a class="franja" href="html/productos.html#zero-sugar" data-sabor="zero-sugar">
+              <img src="img/latas/zero-sugar.webp" alt="" width="480" height="1000" loading="lazy">
+              <span>Zero Sugar</span>
             </a>
-        </article>
-
-        <article class="lata-card">
-            <a href="html/productos.html#mango">
-                <img src="img/lata3.png" alt="Monster Watermelon" class="lata-img">
-                <h2 class="lata-nombre">Watermelon</h2>
+          </li>
+          <li>
+            <a class="franja" href="html/productos.html#zero-ultra" data-sabor="zero-ultra">
+              <img src="img/latas/zero-ultra.webp" alt="" width="480" height="1000" loading="lazy">
+              <span>Zero Ultra</span>
             </a>
-        </article>
-    </section>
-</main>
+          </li>
+          <li>
+            <a class="franja" href="html/productos.html#ultra-watermelon" data-sabor="ultra-watermelon">
+              <img src="img/latas/ultra-watermelon.webp" alt="" width="480" height="1000" loading="lazy">
+              <span>Ultra Watermelon</span>
+            </a>
+          </li>
+          <li>
+            <a class="franja" href="html/productos.html#the-doctor" data-sabor="the-doctor">
+              <img src="img/latas/the-doctor.webp" alt="" width="480" height="1000" loading="lazy">
+              <span>The Doctor</span>
+            </a>
+          </li>
+          <li>
+            <a class="franja" href="html/productos.html#white-pineapple" data-sabor="white-pineapple">
+              <img src="img/latas/white-pineapple.webp" alt="" width="480" height="1000" loading="lazy">
+              <span>White Pineapple</span>
+            </a>
+          </li>
+          <li>
+            <a class="franja" href="html/productos.html#mango-loco" data-sabor="mango-loco">
+              <img src="img/latas/mango-loco.webp" alt="" width="480" height="1000" loading="lazy">
+              <span>Mango Loco</span>
+            </a>
+          </li>
+          <li>
+            <a class="franja" href="html/productos.html#green" data-sabor="green">
+              <img src="img/latas/green.webp" alt="" width="480" height="1000" loading="lazy">
+              <span>Green</span>
+            </a>
+          </li>
+          <li>
+            <a class="franja" href="html/productos.html#ultra-sunrise" data-sabor="ultra-sunrise">
+              <img src="img/latas/ultra-sunrise.webp" alt="" width="480" height="1000" loading="lazy">
+              <span>Ultra Sunrise</span>
+            </a>
+          </li>
+          <li>
+            <a class="franja" href="html/productos.html#pipeline-punch" data-sabor="pipeline-punch">
+              <img src="img/latas/pipeline-punch.webp" alt="" width="480" height="1000" loading="lazy">
+              <span>Pipeline Punch</span>
+            </a>
+          </li>
+        </ul>
+      </section>
 
-<!-- FOOTER -->
-<footer class="site-footer">
-    <p>© 2025 Monster Energy — Proyecto CoderHouse</p>
-</footer>
+      <section class="cierre" data-sabor="zero-ultra" aria-labelledby="como">
+        <h2 id="como">Cada lata es una sola foto</h2>
+        <div>
+          <p>No hay modelos 3D ni librerías. Un sombreador calcula qué parte del cilindro ve cada píxel y arma la vuelta completa a partir de una imagen de frente.</p>
+          <a class="accion" href="html/blog.html">Ver cómo funciona</a>
+        </div>
+      </section>
+    </main>
 
-</body>
+    <footer class="pie">
+      <p>Proyecto personal de Lucca Vilas. No tiene relación con Monster Energy Company, dueña de la marca y de los diseños de las latas.</p>
+      <ul>
+        <li><a href="https://github.com/LuccaVilas/Monster-energy">Código en GitHub</a></li>
+        <li><a href="html/contacto.html">Contacto</a></li>
+      </ul>
+    </footer>
+  </body>
 </html>

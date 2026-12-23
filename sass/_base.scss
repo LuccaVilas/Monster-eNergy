@@ -1,0 +1,142 @@
+@use 'herramientas' as *;
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('../fuentes/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+// Registrada como color para poder animarla cuando cambia el sabor.
+@property --tinta {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #10140a;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --margen: clamp(1.25rem, 4vw, 4rem);
+  --alto-cabecera: 5rem;
+  --frenada: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--campo);
+  color: var(--tinta);
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+img,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--tinta);
+  color: var(--campo);
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saltar {
+  position: fixed;
+  z-index: 10;
+  top: 0.75rem;
+  left: var(--margen);
+  padding: 0.6rem 1rem;
+  background: var(--tinta);
+  color: var(--campo);
+
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+}
+
+// Enlace o botón principal: relleno con la tinta del sabor.
+.accion {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border: 0;
+  background: var(--tinta);
+  color: var(--campo);
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+
+  @include con-movimiento {
+    transition: clip-path 0.4s var(--frenada);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+
+    // El costado derecho se corta en diagonal, como el rayo.
+    &:hover {
+      clip-path: polygon(0 0, 100% 0, calc(100% - 0.9rem) 100%, 0 100%);
+    }
+  }
+}

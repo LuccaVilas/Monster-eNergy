@@ -1,146 +1,78 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es-AR">
+  <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- SEO -->
-    <meta name="description" content="Contacto oficial del proyecto Monster Energy. Enviá un mensaje, consultá o conectá conmigo en redes. Proyecto Final CoderHouse.">
-    <meta name="keywords" content="Monster Energy, contacto, formulario, programador, CoderHouse">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contacto | Lucca Vilas</title>
+    <meta name="description" content="Escribile a Lucca Vilas, desarrollador web full stack de Buenos Aires.">
     <meta name="author" content="Lucca Vilas">
-
-    <!-- BOOTSTRAP -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
-
-    <!-- CSS -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Contacto | Lucca Vilas">
+    <meta property="og:description" content="Escribile a Lucca Vilas, desarrollador web full stack de Buenos Aires.">
+    <meta property="og:image" content="https://luccavilas.github.io/Monster-energy/img/portada.jpg">
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+    <link rel="preload" href="../fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/main.css">
-
-    <!-- FUENTE -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap">
-
-    <title>Monster Energy — Contacto</title>
-
-    <!-- ScrollReveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-</head>
-<body>
-
-<!-- HEADER -->
-<header class="site-header">
-    <div class="container-fluid d-flex justify-content-between align-items-center py-3">
-        <div class="branding">
-            <img src="../img/logo.png" alt="Logo Monster Energy" class="logo-img">
-            <h1 class="logo-text">Monster Energy</h1>
-        </div>
-
-        <nav aria-label="Navegación principal">
-            <ul class="nav-list d-flex gap-4 m-0">
-                <li><a href="../index.html">Inicio</a></li>
-                <li><a href="productos.html">Productos</a></li>
-                <li><a href="contacto.html" class="active">Contacto</a></li>
-                <li><a href="nosotros.html">Nosotros</a></li>
-                <li><a href="blog.html">Blog</a></li>
-            </ul>
-        </nav>
-    </div>
-</header>
-
-<!-- MAIN -->
-<main class="contacto">
-
-    <section class="contacto-intro reveal">
-        <h2 class="titulo-contacto">Contacto</h2>
-        <p>
-            Hola, soy Lucca Vilas. Actualmente me estoy formando como programador y este proyecto forma parte de mi camino en CoderHouse. 
-            Si querés comunicarte conmigo para consultas, colaboración o cualquier comentario, acá tenés tus opciones.
-        </p>
-    </section>
-
-    <!-- FORMULARIO -->
-    <section class="contacto-form reveal">
-        <h2>Enviame un mensaje</h2>
-
-        <form action="#" method="post">
-
-            <div class="field">
-                <label for="nombre">Nombre</label>
-                <input 
-                    type="text" 
-                    id="nombre" 
-                    name="nombre" 
-                    placeholder="Tu nombre" 
-                    required 
-                    aria-required="true">
-            </div>
-
-            <div class="field">
-                <label for="email">Email</label>
-                <input 
-                    type="email" 
-                    id="email" 
-                    name="email" 
-                    placeholder="tucorreo@example.com" 
-                    required 
-                    aria-required="true">
-            </div>
-
-            <div class="field">
-                <label for="mensaje">Mensaje</label>
-                <textarea 
-                    id="mensaje" 
-                    name="mensaje" 
-                    rows="5" 
-                    placeholder="Escribime tu mensaje..." 
-                    required 
-                    aria-required="true"></textarea>
-            </div>
-
-            <button type="submit" class="btn-enviar">Enviar</button>
-        </form>
-    </section>
-
-    <!-- REDES -->
-    <section class="contacto-info reveal">
-        <h2>También podés encontrarme en:</h2>
-
-        <ul class="contacto-links">
-            <li>
-                <a href="https://github.com/LuccaVilas" target="_blank" rel="noopener">
-                    <img src="../img/github.png" alt="Icono GitHub" class="icono">GitHub
-                </a>
-            </li>
-
-            <li>
-                <a href="https://www.instagram.com/lucca.vilas" target="_blank" rel="noopener">
-                    <img src="../img/ig.png" alt="Icono Instagram" class="icono">Instagram
-                </a>
-            </li>
-
-            <li>
-                <a href="mailto:luccavilas@hotmail.com">
-                    <img src="../img/gmail.png" alt="Icono Gmail" class="icono">Gmail
-                </a>
-            </li>
+    <script type="module" src="../js/paginas/contacto.js"></script>
+  </head>
+  <body data-sabor="original">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <a class="marca" href="../index.html">Monster Energy</a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="nosotros.html">Sobre mí</a></li>
+          <li><a href="blog.html">Notas</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
         </ul>
-    </section>
+      </nav>
+    </header>
 
-</main>
+    <main class="pagina" id="contenido">
+      <h1 class="pagina__titulo">Escribime</h1>
+      <p class="pagina__bajada">Si buscás un desarrollador o querés comentar algo de este proyecto, te leo.</p>
 
-<!-- ScrollReveal Animación -->
-<script>
-    ScrollReveal().reveal('.reveal', {
-        distance: '50px',
-        duration: 900,
-        easing: 'ease-out',
-        origin: 'bottom',
-        interval: 200
-    });
-</script>
+      <div class="contacto">
+        <form class="formulario" data-formulario action="mailto:luccavilas@hotmail.com" method="post" enctype="text/plain">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required aria-describedby="nombre-error">
+            <p class="formulario__error" id="nombre-error"></p>
+          </div>
+          <div>
+            <label for="email">Correo</label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="formulario__error" id="email-error"></p>
+          </div>
+          <div>
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4" required aria-describedby="mensaje-error"></textarea>
+            <p class="formulario__error" id="mensaje-error"></p>
+          </div>
+          <button class="accion" type="submit">Abrir en mi correo</button>
+          <p role="status" data-estado></p>
+        </form>
 
-<!-- FOOTER -->
-<footer class="site-footer">
-    <p>© 2025 Monster Energy — Proyecto CoderHouse</p>
-</footer>
+        <section class="redes" aria-labelledby="redes">
+          <h2 class="solo-lectores" id="redes">Otros medios</h2>
+          <ul>
+            <li><a href="mailto:luccavilas@hotmail.com">Correo</a></li>
+            <li><a href="https://github.com/LuccaVilas">GitHub</a></li>
+            <li><a href="https://www.instagram.com/lucca.vilas">Instagram</a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
 
-</body>
+    <footer class="pie">
+      <p>Proyecto personal de Lucca Vilas. No tiene relación con Monster Energy Company, dueña de la marca y de los diseños de las latas.</p>
+      <ul>
+        <li><a href="https://github.com/LuccaVilas/Monster-energy">Código en GitHub</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </footer>
+  </body>
 </html>
