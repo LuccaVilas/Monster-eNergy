@@ -1,0 +1,24 @@
+$tablet: 60rem;
+
+@mixin desde-tablet {
+  @media (min-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin con-movimiento {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+// Archivo tiene eje de ancho: los títulos van expandidos, como la palabra
+// ENERGY en las latas.
+@mixin titular($tamano) {
+  font-size: $tamano;
+  font-stretch: 125%;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-wrap: balance;
+}

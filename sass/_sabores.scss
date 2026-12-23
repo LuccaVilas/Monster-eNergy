@@ -1,0 +1,22 @@
+@use 'sass:list';
+
+// Color de fondo (campo) y de texto (tinta) de cada sabor.
+$sabores: (
+  'original': (#8fd400, #10140a),
+  'zero-sugar': (#10140f, #b6f22e),
+  'zero-ultra': (#d5d9d8, #14191b),
+  'ultra-watermelon': (#b1121d, #fff3f0),
+  'the-doctor': (#f5c400, #1a1500),
+  'white-pineapple': (#f1e7bd, #201b08),
+  'mango-loco': (#2aa7de, #04202f),
+  'green': (#35690b, #f4ffe6),
+  'ultra-sunrise': (#ee7d1c, #2b0f00),
+  'pipeline-punch': (#f4849b, #3b0716),
+);
+
+@each $sabor, $colores in $sabores {
+  [data-sabor='#{$sabor}'] {
+    --campo: #{list.nth($colores, 1)};
+    --tinta: #{list.nth($colores, 2)};
+  }
+}

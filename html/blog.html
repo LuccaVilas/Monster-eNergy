@@ -1,153 +1,99 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es-AR">
+  <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- SEO -->
-    <meta name="description" content="Blog de Monster Energy — Novedades, tips de estudio y energía para tu día a día. Proyecto final CoderHouse.">
-    <meta name="keywords" content="Monster Energy, blog, estudio, energía, coderhouse, programación">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notas | Monster Energy</title>
+    <meta name="description" content="Cómo gira una lata a partir de una sola foto y cómo se dibuja un rayo distinto cada vez.">
     <meta name="author" content="Lucca Vilas">
-
-    <!-- BOOTSTRAP -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
-
-    <!-- CSS PRINCIPAL -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Notas | Monster Energy">
+    <meta property="og:description" content="Cómo gira una lata a partir de una sola foto y cómo se dibuja un rayo distinto cada vez.">
+    <meta property="og:image" content="https://luccavilas.github.io/Monster-energy/img/portada.jpg">
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+    <link rel="preload" href="../fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/main.css">
+    <script type="module" src="../js/paginas/notas.js"></script>
+  </head>
+  <body data-sabor="zero-ultra">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <a class="marca" href="../index.html">Monster Energy</a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="nosotros.html">Sobre mí</a></li>
+          <li><a href="blog.html" aria-current="page">Notas</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    <!-- FUENTE -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap">
+    <main class="pagina" id="contenido">
+      <h1 class="pagina__titulo">Cómo está hecho</h1>
+      <p class="pagina__bajada">Tres problemas que aparecieron al armar este sitio y cómo quedaron resueltos. Los dos primeros se pueden probar acá mismo.</p>
 
-    <!-- ScrollReveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-    <title>Monster Energy — Blog</title>
-</head>
-<body>
-
-<!-- HEADER -->
-<header class="site-header">
-    <div class="container-fluid d-flex justify-content-between align-items-center py-3">
-        <div class="branding">
-            <img src="../img/logo.png" alt="Logo Monster Energy" class="logo-img">
-            <h1 class="logo-text">Monster Energy</h1>
+      <article class="nota" aria-labelledby="nota-giro">
+        <div>
+          <h2 id="nota-giro">Una foto, una lata que gira</h2>
+          <p>Había una sola foto de frente por sabor. Alcanza, porque una lata es casi un cilindro y de un cilindro se conoce la forma.</p>
+          <p>Para cada píxel, el sombreador mide a qué distancia está del eje y con un arcoseno la convierte en un ángulo. Le resta el giro y con un seno vuelve a la foto, al punto que ahora quedó a la vista. El radio cambia con la altura, así que antes se mide la silueta fila por fila.</p>
+          <p>La cara de atrás usa otra foto. Por eso, al cambiar de sabor, la lata da vuelta y media y vuelve siendo otra.</p>
+          <p>El límite son los costados: en la foto casi no tienen píxeles. Ahí se mezclan muestras vecinas, y la vuelta entera solo se ve en movimiento.</p>
         </div>
+        <div class="demo" data-demo="giro" data-sabor="mango-loco">
+          <div class="demo__par">
+            <figure>
+              <img src="../img/latas/mango-loco.webp" alt="Foto de frente de la lata Mango Loco" width="480" height="1000">
+              <figcaption>La foto</figcaption>
+            </figure>
+            <figure>
+              <canvas class="lata" data-lata role="img" aria-label="La misma lata, girada"></canvas>
+              <figcaption>El resultado</figcaption>
+            </figure>
+          </div>
+          <label for="angulo">Ángulo</label>
+          <output for="angulo">30°</output>
+          <input type="range" id="angulo" min="-45" max="45" value="30">
+        </div>
+      </article>
 
-        <nav aria-label="Navegación principal">
-            <ul class="nav-list d-flex gap-4 m-0">
-                <li><a href="../index.html">Inicio</a></li>
-                <li><a href="productos.html">Productos</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-                <li><a href="nosotros.html">Nosotros</a></li>
-                <li><a href="blog.html" class="active">Blog</a></li>
-            </ul>
-        </nav>
-    </div>
-</header>
+      <article class="nota" aria-labelledby="nota-rayo">
+        <div>
+          <h2 id="nota-rayo">Un rayo distinto cada vez</h2>
+          <p>El rayo empieza como una línea recta. Se parte al medio, se corre ese punto hacia un costado y se repite con cada mitad, moviendo la mitad de la distancia. Con ocho vueltas hay 256 tramos.</p>
+          <p>El mismo trazo sirve para cambiar de color: el fondo nuevo entra por la grieta, separando los dos bordes hasta salir de la pantalla.</p>
+          <p>El azar sale de una semilla. La misma semilla repite el mismo rayo, y eso permite probar el código.</p>
+        </div>
+        <div class="demo" data-demo="rayo" data-sabor="zero-sugar">
+          <canvas class="demo__rayo" role="img" aria-label="Rayo dibujado con el nivel de detalle elegido"></canvas>
+          <label for="niveles">Divisiones</label>
+          <output for="niveles"></output>
+          <input type="range" id="niveles" min="0" max="8" value="7">
+          <button class="accion" type="button">Otro rayo</button>
+        </div>
+      </article>
 
-<!-- MAIN -->
-<main class="blog container py-5 text-white">
+      <article class="nota" aria-labelledby="nota-peso">
+        <div>
+          <h2 id="nota-peso">Que ande bien en cualquier lado</h2>
+        </div>
+        <div>
+          <p>Las diez fotos pesaban 16 MB. Recortadas y en WebP pesan 1 MB, y cada una se descarga cuando hace falta.</p>
+          <p>La página no dibuja nada mientras está quieta: la lata pide cuadros solo si se mueve. Todas comparten un único contexto de WebGL.</p>
+          <p>Quien pidió menos movimiento en su sistema ve los cambios sin giros ni rayos. Sin WebGL o sin JavaScript quedan las fotos fijas, cada una sobre su color. El selector de sabores son botones de opción comunes, así que funciona con las flechas del teclado.</p>
+        </div>
+      </article>
+    </main>
 
-    <!-- INTRO -->
-    <section class="blog-intro mb-5 reveal">
-        <h2 class="text-success mb-3">Blog Monster Energy</h2>
-        <p>
-            Acá vas a encontrar notas pensadas para acompañar tu día a día: estudio, código, proyectos
-            y alguna que otra lata de más. Todo dentro del universo de este proyecto final de CoderHouse.
-        </p>
-    </section>
-
-    <!-- POSTS -->
-    <section class="row g-4 blog-list">
-
-        <!-- POST 1 -->
-        <article class="col-12 col-md-6 col-lg-4 reveal">
-            <div class="card bg-dark border-success h-100 shadow-lg">
-                <div class="card-body d-flex flex-column">
-                    <h3 class="card-title text-success">Cómo sobrevivir a una noche de entrega</h3>
-                    <p class="card-text text-light mt-2">
-                        Tips rápidos para llegar vivo a la entrega del proyecto sin perder el foco
-                        (ni el hígado).
-                    </p>
-                    <p class="text-muted small mt-auto">Categoría: Estudio y energía</p>
-                </div>
-            </div>
-        </article>
-
-        <!-- POST 2 -->
-        <article class="col-12 col-md-6 col-lg-4 reveal">
-            <div class="card bg-dark border-success h-100 shadow-lg">
-                <div class="card-body d-flex flex-column">
-                    <h3 class="card-title text-success">Monster + Código: combo explosivo</h3>
-                    <p class="card-text text-light mt-2">
-                        Buenas prácticas para programar con la cabeza lúcida y no romper el proyecto
-                        a las 3 de la mañana.
-                    </p>
-                    <p class="text-muted small mt-auto">Categoría: Programación</p>
-                </div>
-            </div>
-        </article>
-
-        <!-- POST 3 -->
-        <article class="col-12 col-md-6 col-lg-4 reveal">
-            <div class="card bg-dark border-success h-100 shadow-lg">
-                <div class="card-body d-flex flex-column">
-                    <h3 class="card-title text-success">Diseño con actitud</h3>
-                    <p class="card-text text-light mt-2">
-                        Colores, contraste y estética Monster: cómo hacer que tu web no parezca
-                        un trabajo práctico más.
-                    </p>
-                    <p class="text-muted small mt-auto">Categoría: Diseño y UX</p>
-                </div>
-            </div>
-        </article>
-
-        <!-- POST 4 -->
-        <article class="col-12 col-md-6 col-lg-4 reveal">
-            <div class="card bg-dark border-success h-100 shadow-lg">
-                <div class="card-body d-flex flex-column">
-                    <h3 class="card-title text-success">Organizar el caos</h3>
-                    <p class="card-text text-light mt-2">
-                        Un poco de planificación, un poco de cafeína y cómo no explotar en el intento.
-                    </p>
-                    <p class="text-muted small mt-auto">Categoría: Hábitos y organización</p>
-                </div>
-            </div>
-        </article>
-
-        <!-- POST 5 -->
-        <article class="col-12 col-md-6 col-lg-4 reveal">
-            <div class="card bg-dark border-success h-100 shadow-lg">
-                <div class="card-body d-flex flex-column">
-                    <h3 class="card-title text-success">De proyecto a portfolio</h3>
-                    <p class="card-text text-light mt-2">
-                        Cómo usar este sitio de Monster Energy como parte de tu portfolio
-                        para conseguir tu primer trabajo IT.
-                    </p>
-                    <p class="text-muted small mt-auto">Categoría: Carrera y futuro</p>
-                </div>
-            </div>
-        </article>
-
-    </section>
-
-</main>
-
-<!-- ScrollReveal -->
-<script>
-    ScrollReveal().reveal('.reveal', {
-        distance: '50px',
-        duration: 900,
-        easing: 'ease-out',
-        origin: 'bottom',
-        interval: 200
-    });
-</script>
-
-<!-- FOOTER -->
-<footer class="site-footer">
-    <p>© 2025 Monster Energy — Proyecto CoderHouse</p>
-</footer>
-
-</body>
+    <footer class="pie">
+      <p>Proyecto personal de Lucca Vilas. No tiene relación con Monster Energy Company, dueña de la marca y de los diseños de las latas.</p>
+      <ul>
+        <li><a href="https://github.com/LuccaVilas/Monster-energy">Código en GitHub</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </footer>
+  </body>
 </html>

@@ -1,149 +1,145 @@
-/* ------------------------------------------ */
-/* PRODUCTOS — VERSIÓN FULL ELECTRIC 3D       */
-/* ------------------------------------------ */
+@use 'herramientas' as *;
 
-.productos {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem;
+.recorrido {
+  position: relative;
+}
 
-    .titulo-productos {
-        text-align: center;
-        color: #39ff14;
-        font-size: 3rem;
-        margin-bottom: 3rem;
-        animation: monsterFadeGlow 1s ease-out;
+.recorrido__escena {
+  display: none;
+
+  .con-escena & {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100svh;
+    margin-bottom: -100svh;
+    overflow: hidden;
+  }
+
+  .lata {
+    position: absolute;
+    top: calc(var(--alto-cabecera) + 0.5rem);
+    left: 50%;
+    width: auto;
+    height: 45svh;
+    translate: -50% 0;
+
+    @include desde-tablet {
+      top: 50%;
+      left: 62%;
+      height: 86svh;
+      translate: -50% -50%;
     }
+  }
 }
 
 .producto {
-    background: linear-gradient(#0b0b0b, #000);
-    border: 2px solid #111;
-    border-radius: 20px;
-    padding: 2.5rem;
-    margin-bottom: 3rem;
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  min-height: 100svh;
+  padding: var(--alto-cabecera) var(--margen) 3rem;
+  background: var(--campo);
+  color: var(--tinta);
 
-    display: flex;
+  > img {
+    width: auto;
+    height: 50svh;
+  }
+
+  @include desde-tablet {
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 2.5rem;
 
-    box-shadow: 0 0 20px #0f2f0f;
-    transform-style: preserve-3d;
+    > img {
+      order: 2;
+      height: 80svh;
+      justify-self: center;
+    }
+  }
 
-    transition: 0.4s ease;
-    animation: productoEntry 1s ease both;
+  // Con la escena activa el color y la lata los pone ella.
+  .con-escena & {
+    align-content: end;
+    background: none;
+    color: inherit;
+    pointer-events: none;
+
+    > img {
+      display: none;
+    }
+
+    @include desde-tablet {
+      align-content: center;
+    }
+  }
+
+  h2 {
+    @include titular(clamp(2.4rem, 5.6vw, 6.5rem));
+
+    max-width: 8em;
+    margin-bottom: 1.25rem;
+  }
+
+  p {
+    max-width: 32ch;
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+}
+
+.producto__dato {
+  margin-top: 1rem;
+  font-weight: 650;
+}
+
+.indice {
+  display: none;
+
+  .con-escena & {
+    @include desde-tablet {
+      position: sticky;
+      z-index: 3;
+      top: 50svh;
+      display: block;
+      height: 0;
+    }
+  }
+
+  ol {
+    position: absolute;
+    right: var(--margen);
+    translate: 0 -50%;
+    text-align: right;
+  }
+
+  a {
+    display: block;
+    padding: 0.28rem 0;
+    font-size: 0.95rem;
+    text-decoration: none;
+
+    @include con-movimiento {
+      transition: translate 0.4s var(--frenada);
+    }
 
     &:hover {
-        box-shadow: 0 0 40px #39ff14;
-        transform: scale(1.03);
+      text-decoration: underline;
     }
+
+    &[aria-current] {
+      font-weight: 750;
+      translate: -0.75rem 0;
+    }
+  }
 }
 
-/* ENTRADA CINEMÁTICA */
-@keyframes productoEntry {
-    0% {
-        opacity: 0;
-        transform: translateY(50px) scale(0.92);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
+.recorrido {
+  background: var(--campo);
+  color: var(--tinta);
 
-/* ------------------------------------------ */
-/* LATA 3D + EFECTO ELÉCTRICO + RAYOS         */
-/* ------------------------------------------ */
-
-.producto-lata {
-    width: 300px;
-    position: relative;
-    perspective: 1200px;
-
-    /* RAYO DETRÁS */
-    &::before {
-        content: "";
-        position: absolute;
-        inset: -40px;
-        background: url('../img/rayo.png') center/contain no-repeat;
-        opacity: 0;
-        transition: 0.4s ease;
-        filter: drop-shadow(0 0 20px #39ff14);
-        transform: rotate(-5deg) scale(1.2);
-    }
-
-    /* LUZ VERDE DETRÁS */
-    &::after {
-        content: "";
-        position: absolute;
-        inset: -20px;
-        background: radial-gradient(#39ff1435, transparent 70%);
-        filter: blur(25px);
-        z-index: -1;
-    }
-
-    /* Rayos al hover */
-    &:hover::before {
-        opacity: 1;
-        transform: rotate(-5deg) scale(1.4);
-    }
-
-    img {
-        width: 100%;
-        height: auto;
-        transition: 0.35s cubic-bezier(.215, .61, .355, 1), filter 0.3s ease;
-
-        /* ROTACIÓN + VIBRACIÓN MONSTER */
-        &:hover {
-            transform: rotateZ(1deg) scale(1.12);
-            animation: vibrar 0.08s infinite alternate;
-            filter: drop-shadow(0 0 25px #39ff14);
-        }
-    }
-}
-
-/* VIBRACIÓN ELÉCTRICA */
-@keyframes vibrar {
-    from { transform: translateX(-1px); }
-    to   { transform: translateX(1px); }
-}
-
-/* ------------------------------------------ */
-/* INFORMACIÓN                                */
-/* ------------------------------------------ */
-
-.producto-info {
-    max-width: 500px;
-
-    h2 {
-        color: #39ff14;
-        font-size: 2rem;
-        margin-bottom: 1rem;
-        animation: monsterFadeGlow 0.8s ease-out;
-    }
-
-    p {
-        color: #ccc;
-        font-size: 1.15rem;
-        line-height: 1.5;
-    }
-}
-
-/* ------------------------------------------ */
-/* RESPONSIVE                                 */
-/* ------------------------------------------ */
-
-@media (max-width: 768px) {
-    .producto {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .producto-lata {
-        width: 250px;
-    }
-
-    .producto-info p {
-        text-align: center;
-    }
+  @include con-movimiento {
+    transition: --tinta 0.35s 0.12s linear;
+  }
 }

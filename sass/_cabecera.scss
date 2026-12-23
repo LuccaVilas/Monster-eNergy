@@ -1,0 +1,77 @@
+@use 'herramientas' as *;
+
+.cabecera {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  min-height: var(--alto-cabecera);
+  padding: 0.75rem var(--margen);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-stretch: 125%;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+
+  // La garra es una máscara: toma la tinta del sabor.
+  &::before {
+    width: 1.35rem;
+    aspect-ratio: 134 / 198;
+    background: currentcolor;
+    content: '';
+    mask: url('../img/garra.webp') center / contain no-repeat;
+  }
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(0.9rem, 2.2vw, 2rem);
+  font-size: 1rem;
+
+  a {
+    display: block;
+    padding: 0.4rem 0;
+    background: linear-gradient(currentcolor, currentcolor) 0 85% / 0 2px no-repeat;
+    text-decoration: none;
+
+    @include con-movimiento {
+      transition: background-size 0.4s var(--frenada);
+    }
+
+    &:hover,
+    &[aria-current='page'] {
+      background-size: 100% 2px;
+    }
+  }
+}
+
+.pie {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding: 2.5rem var(--margen);
+  background: #10140f;
+  color: #d5d9d8;
+  font-size: 0.95rem;
+
+  p {
+    max-width: 60ch;
+  }
+
+  ul {
+    display: flex;
+    gap: 1.5rem;
+  }
+}

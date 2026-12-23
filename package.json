@@ -1,0 +1,17 @@
+{
+  "name": "monster-energy",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Diez latas de Monster Energy que giran en WebGL a partir de una sola foto.",
+  "type": "module",
+  "scripts": {
+    "servir": "http-server . -p 8080 -c-1",
+    "css": "sass --no-source-map --style=compressed sass/main.scss css/main.css",
+    "css:mirar": "sass --watch --no-source-map sass/main.scss css/main.css",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "sass": "^1.89.0"
+  }
+}

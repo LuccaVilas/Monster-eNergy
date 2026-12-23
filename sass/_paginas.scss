@@ -1,0 +1,231 @@
+@use 'herramientas' as *;
+
+// Sobre mí, Contacto y Notas.
+.pagina {
+  padding: calc(var(--alto-cabecera) + clamp(2.5rem, 8vw, 6rem)) var(--margen) clamp(4rem, 9vw, 8rem);
+}
+
+.pagina__titulo {
+  @include titular(clamp(2.5rem, 7vw, 7.5rem));
+
+  max-width: 12ch;
+  margin-left: -0.04em;
+}
+
+.pagina__bajada {
+  max-width: 42ch;
+  margin-top: 1.75rem;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.bloque {
+  display: grid;
+  gap: 1.25rem 3rem;
+  margin-top: clamp(3.5rem, 7vw, 6.5rem);
+
+  > h2 {
+    @include titular(clamp(1.6rem, 2.6vw, 2.5rem));
+  }
+
+  @include desde-tablet {
+    grid-template-columns: 2fr 3fr;
+  }
+}
+
+.trabajos {
+  li {
+    padding: 1.4rem 0;
+    border-top: 2px solid currentcolor;
+  }
+
+  h3 {
+    @include titular(1.45rem);
+
+    margin-bottom: 0.5rem;
+  }
+
+  a:not(:hover) {
+    text-decoration-color: transparent;
+  }
+
+  p {
+    max-width: 56ch;
+  }
+}
+
+.habilidades {
+  display: grid;
+  gap: 1.25rem;
+
+  dt {
+    font-weight: 750;
+  }
+
+  dd {
+    max-width: 56ch;
+  }
+}
+
+.contacto {
+  display: grid;
+  gap: 3rem;
+  margin-top: 3.5rem;
+
+  @include desde-tablet {
+    grid-template-columns: 3fr 2fr;
+    gap: 6rem;
+  }
+}
+
+.formulario {
+  display: grid;
+  gap: 1.75rem;
+
+  label {
+    display: block;
+    font-weight: 650;
+  }
+
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 0;
+    border: 0;
+    border-bottom: 2px solid currentcolor;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1.3rem;
+
+    &:focus-visible {
+      outline: 0;
+      box-shadow: 0 3px 0 currentcolor;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  button {
+    justify-self: start;
+  }
+}
+
+.formulario__error {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  font-weight: 650;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.redes {
+  align-self: start;
+
+  a {
+    @include titular(clamp(1.4rem, 2vw, 1.9rem));
+
+    display: block;
+    padding: 1rem 0;
+    border-bottom: 2px solid currentcolor;
+    text-decoration: none;
+
+    @include con-movimiento {
+      transition: padding-left 0.4s var(--frenada);
+
+      &:hover {
+        padding-left: 0.75rem;
+      }
+    }
+  }
+
+  p {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.nota {
+  display: grid;
+  gap: 2rem 4rem;
+  margin-top: clamp(4.5rem, 10vw, 9rem);
+
+  h2 {
+    @include titular(clamp(1.9rem, 3.8vw, 3.6rem));
+
+    max-width: 15ch;
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    max-width: 58ch;
+
+    & + p {
+      margin-top: 1em;
+    }
+  }
+
+  @include desde-tablet {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.demo {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--campo);
+  color: var(--tinta);
+
+  input {
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0 0;
+    accent-color: var(--tinta);
+  }
+
+  label {
+    font-weight: 650;
+  }
+
+  output {
+    float: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button {
+    margin-top: 1.25rem;
+  }
+}
+
+.demo__par {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 5vw, 4rem);
+  margin-bottom: 1.5rem;
+
+  figure {
+    width: min(38%, 13rem);
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    text-align: center;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    cursor: default;
+  }
+}
+
+.demo__rayo {
+  width: 100%;
+  height: clamp(14rem, 28vw, 22rem);
+  margin-bottom: 1.25rem;
+}

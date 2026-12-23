@@ -1,133 +1,89 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es-AR">
+  <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- SEO -->
-    <meta name="description" content="Conocé más sobre Lucca Vilas, creador del proyecto Monster Energy para CoderHouse. Objetivos, formación y motivación detrás del sitio.">
-    <meta name="keywords" content="Monster Energy, sobre mí, nosotros, programador, CoderHouse, proyecto web">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sobre mí | Lucca Vilas</title>
+    <meta name="description" content="Lucca Vilas, desarrollador web full stack de Buenos Aires. Proyectos, tecnologías y formación.">
     <meta name="author" content="Lucca Vilas">
-
-    <!-- BOOTSTRAP -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
-
-    <!-- CSS PRINCIPAL -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Sobre mí | Lucca Vilas">
+    <meta property="og:description" content="Lucca Vilas, desarrollador web full stack de Buenos Aires. Proyectos, tecnologías y formación.">
+    <meta property="og:image" content="https://luccavilas.github.io/Monster-energy/img/portada.jpg">
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+    <link rel="preload" href="../fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/main.css">
+  </head>
+  <body data-sabor="zero-sugar">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <a class="marca" href="../index.html">Monster Energy</a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="nosotros.html" aria-current="page">Sobre mí</a></li>
+          <li><a href="blog.html">Notas</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    <!-- FUENTE -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap">
+    <main class="pagina" id="contenido">
+      <h1 class="pagina__titulo">Hola, soy Lucca Vilas</h1>
+      <p class="pagina__bajada">Soy desarrollador web full stack y vivo en Buenos Aires. Vengo de coordinar operaciones logísticas, donde aprendí a detectar qué está fallando y a ordenarlo sin frenar el trabajo. Busco mi primer puesto como programador.</p>
 
-    <!-- ScrollReveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
+      <section class="bloque" aria-labelledby="proyectos">
+        <h2 id="proyectos">Proyectos</h2>
+        <ul class="trabajos">
+          <li>
+            <h3><a href="https://github.com/LuccaVilas/world-clock">World Clock</a></h3>
+            <p>Globo 3D con las zonas horarias del mundo. React, TypeScript y Three.js, con API REST y base SQL.</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/LuccaVilas/marketplace-gestion-usuarios">Gestión de usuarios internos</a></h3>
+            <p>Panel de recursos humanos para dar de alta, buscar, editar y dar de baja empleados. React, Node.js, Express y Sequelize, con pruebas en Jest.</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/LuccaVilas/portfolio-chiara-larrosa">Portfolio de Chiara Larrosa</a></h3>
+            <p>Sitio bilingüe para una arquitecta, con galería ampliable de renders y planos. Next.js, React y TypeScript.</p>
+          </li>
+        </ul>
+      </section>
 
-    <title>Monster Energy — Nosotros</title>
-</head>
-<body>
+      <section class="bloque" aria-labelledby="tecnologias">
+        <h2 id="tecnologias">Con qué trabajo</h2>
+        <dl class="habilidades">
+          <div>
+            <dt>Frontend</dt>
+            <dd>HTML, CSS, Sass, JavaScript, TypeScript, React, Next.js y Vite</dd>
+          </div>
+          <div>
+            <dt>Backend y datos</dt>
+            <dd>Node.js, Express, API REST, SQL, SQLite y Sequelize</dd>
+          </div>
+          <div>
+            <dt>Pruebas y versionado</dt>
+            <dd>Jest, Supertest, Git, GitHub y GitHub Actions</dd>
+          </div>
+        </dl>
+      </section>
 
-<!-- HEADER -->
-<header class="site-header">
-    <div class="container-fluid d-flex justify-content-between align-items-center py-3">
-        <div class="branding">
-            <img src="../img/logo.png" alt="Logo Monster Energy" class="logo-img">
-            <h1 class="logo-text">Monster Energy</h1>
+      <section class="bloque" aria-labelledby="formacion">
+        <h2 id="formacion">Formación</h2>
+        <div>
+          <p>Diplomatura en Desarrollo Web Full Stack en CoderHouse, de 2025 a 2026. Este sitio empezó como un trabajo de esa cursada.</p>
         </div>
+      </section>
+    </main>
 
-        <nav aria-label="Navegación principal">
-            <ul class="nav-list d-flex gap-4 m-0">
-                <li><a href="../index.html">Inicio</a></li>
-                <li><a href="productos.html">Productos</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-                <li><a href="nosotros.html" class="active">Nosotros</a></li>
-                <li><a href="blog.html">Blog</a></li>
-            </ul>
-        </nav>
-    </div>
-</header>
-
-<!-- MAIN -->
-<main class="container py-5 text-white nosotros">
-
-    <!-- ALERTA BOOTSTRAP -->
-    <div class="alert alert-success text-center mb-4 reveal" role="alert">
-        Gracias por visitar esta sección.
-    </div>
-
-    <!-- SOBRE MI -->
-    <div class="card bg-dark border-success shadow-lg mx-auto mb-4 section-card reveal">
-        <div class="card-body">
-            <h2 class="text-center text-success mb-3 titulo-nosotros">Sobre mí</h2>
-            <p class="text-center text-light">
-                Hola, soy Lucca Vilas. Estoy empezando mi camino como programador y este proyecto de Monster Energy 
-                forma parte de mi formación en CoderHouse. Me gusta crear cosas visualmente atractivas, 
-                aprender nuevas tecnologías y mejorar cada día.
-            </p>
-        </div>
-    </div>
-
-    <!-- QUIÉN SOY -->
-    <div class="card bg-dark border-success shadow-lg mx-auto mb-4 section-card reveal">
-        <div class="card-body">
-            <h2 class="text-center text-success mb-3">¿Quién soy?</h2>
-            <p class="text-center text-light">
-                Tengo interés en el diseño, la programación y en desarrollar proyectos que puedan impactar 
-                positivamente en las personas. Este proyecto me ayuda a mejorar mis habilidades en HTML, CSS, 
-                Sass y a entender cómo estructurar una web completa.
-            </p>
-        </div>
-    </div>
-
-    <!-- OBJETIVOS -->
-    <div class="card bg-dark border-success shadow-lg mx-auto mb-4 section-card reveal">
-        <div class="card-body text-center">
-
-            <h2 class="text-success mb-4">Mis objetivos</h2>
-
-            <ul class="list-group list-group-flush objetivos-lista">
-
-                <li class="list-group-item bg-dark text-white border-secondary">
-                    Seguir aprendiendo programación web
-                </li>
-
-                <li class="list-group-item bg-dark text-white border-secondary">
-                    Publicar proyectos en GitHub
-                </li>
-
-                <li class="list-group-item bg-dark text-white border-secondary">
-                    Mejorar mis skills en diseño y animación
-                </li>
-
-                <li class="list-group-item bg-dark text-white border-secondary">
-                    Crear proyectos más grandes en el futuro
-                </li>
-
-                <!-- OBJETIVO ESPECIAL -->
-                <li class="list-group-item bg-dark border-success text-success fw-bold objetivo-especial">
-                    Lograr que Maca y Fede me aprueben este proyecto porque es mi comisión favorita ;)
-                </li>
-
-            </ul>
-
-        </div>
-    </div>
-
-</main>
-
-<!-- ScrollReveal -->
-<script>
-    ScrollReveal().reveal('.reveal', {
-        distance: '50px',
-        duration: 900,
-        easing: 'ease-out',
-        origin: 'bottom',
-        interval: 200
-    });
-</script>
-
-<!-- FOOTER -->
-<footer class="site-footer">
-    <p>© 2025 Monster Energy — Proyecto CoderHouse</p>
-</footer>
-
-</body>
+    <footer class="pie">
+      <p>Proyecto personal de Lucca Vilas. No tiene relación con Monster Energy Company, dueña de la marca y de los diseños de las latas.</p>
+      <ul>
+        <li><a href="https://github.com/LuccaVilas/Monster-energy">Código en GitHub</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </footer>
+  </body>
 </html>
