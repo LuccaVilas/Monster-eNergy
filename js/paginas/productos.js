@@ -51,7 +51,7 @@ try {
   window.addEventListener('resize', alMoverse);
 
   // Al activarse la escena cambian los altos: se vuelve al ancla pedida.
-  if (window.location.hash) document.querySelector(window.location.hash)?.scrollIntoView({ behavior: 'instant' });
+  document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   actualizar();
 } catch (error) {
   // Sin WebGL quedan las fotos fijas, cada una sobre su color.
